@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حمّل دفتر – طلباتك وديونك في دفتر واحد</title>
+<meta name="description" content="للأسر المنتجة والمحلات والديون والأقساط: طلباتك ومبيعاتك وديونك في مكان واحد، وتذكير بالواتساب بضغطة. أول 30 طلب مجاناً.">
+<meta name="theme-color" content="#1E0636">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://daftar-sa-app.github.io/app">
+<meta property="og:title" content="دفتر – طلباتك وديونك في دفتر واحد">
+<meta property="og:description" content="للأسر المنتجة والمحلات والديون والأقساط. تذكير بالواتساب بضغطة، وأول 30 طلب مجاناً.">
+<meta property="og:image" content="https://daftar-sa-app.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/icon.png">
+<link rel="apple-touch-icon" href="../assets/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet">
+<script>
+  // One link for ads and the bio: opens the right store for the phone it is
+  // opened on. Add ?stay to the address to see this page on a phone.
+  var PLAY = 'https://play.google.com/store/apps/details?id=com.daftarseller.daftar';
+  var APP_STORE = 'https://apps.apple.com/app/id6831971869';
+  var ua = navigator.userAgent || '';
+  var ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  var android = /Android/i.test(ua);
+  var stay = /[?&]stay\b/.test(location.search);
+  if (!stay) {
+    if (android) location.replace(PLAY);
+    else if (ios) location.replace(APP_STORE);
+  }
+</script>
+<style>
+  :root{--bg1:#1E0636;--bg2:#6E26B0;--gold:#E8B83A;--lav:#E7D9FA;--white:#fff;--card:rgba(255,255,255,.08);--line:rgba(255,255,255,.16)}
+  *{box-sizing:border-box}
+  html{background:#1E0636}
+  html,body{margin:0}
+  body{min-height:100vh;color:var(--white);font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;line-height:1.7;
+    background:radial-gradient(900px 600px at 85% -10%,rgba(176,106,240,.55),transparent 60%),
+               radial-gradient(700px 500px at -10% 110%,rgba(176,106,240,.35),transparent 60%),
+               linear-gradient(180deg,var(--bg1),var(--bg2))}
+  main{max-width:1040px;margin:0 auto;padding:40px 16px 56px;display:grid;gap:40px;grid-template-columns:1fr;align-items:center}
+  @media (min-width:860px){main{grid-template-columns:1.05fr .95fr;padding-top:72px}}
+  .hero{text-align:center}
+  @media (min-width:860px){.hero{text-align:start}}
+  .icon{width:112px;height:112px;border-radius:26px;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+  .brand{font-family:"Aref Ruqaa",serif;color:var(--gold);font-size:30px;margin:10px 0 0}
+  h1{font-size:clamp(34px,6vw,54px);line-height:1.25;margin:6px 0 10px;font-weight:700}
+  h1 span{color:var(--gold)}
+  .sub{color:var(--lav);font-size:18px;margin:0 0 18px}
+  .chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:0 0 26px;padding:0;list-style:none}
+  @media (min-width:860px){.chips{justify-content:flex-start}}
+  .chips li{border:1.5px solid var(--gold);background:rgba(255,255,255,.08);border-radius:999px;padding:6px 16px;font-weight:500;font-size:15px}
+  .stores{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+  @media (min-width:860px){.stores{justify-content:flex-start}}
+  .stores a{display:block;transition:transform .15s}
+  .stores a:hover{transform:translateY(-2px)}
+  .stores img{height:56px;width:auto;display:block}
+  .free{color:var(--lav);font-size:15px;margin:14px 0 0}
+  .free b{color:var(--gold)}
+  .shots{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 4px 18px;margin:0 -16px;padding-inline:16px;scrollbar-width:none}
+  .shots::-webkit-scrollbar{display:none}
+  @media (min-width:860px){.shots{margin:0;padding-inline:4px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%);mask-image:linear-gradient(90deg,transparent,#000 14%)}}
+  .phone{flex:0 0 auto;width:min(62vw,250px);scroll-snap-align:center;border-radius:34px;padding:9px;background:#120A1C;
+    border:1.5px solid #6A4A8A;box-shadow:0 22px 50px rgba(0,0,0,.4)}
+  .phone img{display:block;width:100%;height:auto;border-radius:26px}
+  .phone figcaption{text-align:center;font-size:14px;color:var(--lav);padding:8px 4px 2px}
+  .feats{grid-column:1/-1;display:grid;gap:14px;grid-template-columns:1fr;margin:0;padding:0;list-style:none}
+  @media (min-width:640px){.feats{grid-template-columns:repeat(2,1fr)}}
+  @media (min-width:960px){.feats{grid-template-columns:repeat(4,1fr)}}
+  .feats li{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+  .feats b{display:block;font-size:17px;margin-bottom:2px}
+  .feats span{color:var(--lav);font-size:15px}
+  footer{grid-column:1/-1;text-align:center;font-size:14px;color:var(--lav)}
+  footer a{color:var(--lav);margin:0 10px}
+</style>
+</head>
+<body>
+<main>
+  <section class="hero">
+    <img class="icon" src="../assets/icon.png" alt="شعار دفتر" width="112" height="112">
+    <p class="brand">دفتر</p>
+    <h1>طلباتك وديونك<br><span>في دفتر واحد</span></h1>
+    <p class="sub">تسجّل الطلب في ثواني، وتعرف مين عليه فلوس، وتذكّره بالواتساب بضغطة.</p>
+    <ul class="chips">
+      <li>النشاط المنزلي</li>
+      <li>المحلات</li>
+      <li>الديون والأقساط</li>
+    </ul>
+    <div class="stores">
+      <a href="https://apps.apple.com/app/id6831971869" aria-label="حمّل دفتر من App Store"><img src="../assets/badge-appstore.png" alt="تنزيل من App Store" height="56"></a>
+      <a href="https://play.google.com/store/apps/details?id=com.daftarseller.daftar" aria-label="حمّل دفتر من Google Play"><img src="../assets/badge-play.png" alt="احصل عليه من Google Play" height="56"></a>
+    </div>
+    <p class="free">مجاني، و<b>أول 30 طلب علينا</b>. بياناتك محفوظة على جوالك.</p>
+  </section>
+
+  <section class="shots" aria-label="صور من التطبيق">
+    <figure class="phone"><img src="../assets/shot-home.jpg" alt="الشاشة الرئيسية: المبيعات واللي لك عند العملاء" loading="lazy" width="480" height="1067"><figcaption>كل شغلك في شاشة وحدة</figcaption></figure>
+    <figure class="phone"><img src="../assets/shot-loans.jpg" alt="الديون والأقساط: مين عليه وكم باقي" loading="lazy" width="480" height="1067"><figcaption>الديون والأقساط</figcaption></figure>
+    <figure class="phone"><img src="../assets/shot-plan.jpg" alt="جدول دفعات دين شهري" loading="lazy" width="480" height="1067"><figcaption>جدول واضح لكل دين</figcaption></figure>
+    <figure class="phone"><img src="../assets/shot-owed.jpg" alt="اللي لك عند العملاء مع زر تذكير واتساب" loading="lazy" width="480" height="1067"><figcaption>ذكّر عميلك بضغطة</figcaption></figure>
+  </section>
+
+  <ul class="feats">
+    <li><b>سجّل الطلب في 20 ثانية</b><span>الاسم، الصنف بضغطة، وموعد التسليم.</span></li>
+    <li><b>ديون وأقساط</b><span>دفعة وحدة أو شهرية، وتذكير قبل كل دفعة.</span></li>
+    <li><b>تذكير بالواتساب</b><span>رسالة مرتّبة بالاسم والمبلغ، جاهزة ترسلها.</span></li>
+    <li><b>ربحك الحقيقي</b><span>المبيعات ناقص المصاريف، وفاتورة PDF.</span></li>
+  </ul>
+
+  <footer>
+    <a href="../">عن دفتر</a>
+    <a href="../privacy.html">سياسة الخصوصية</a>
+  </footer>
+</main>
+</body>
+</html>
