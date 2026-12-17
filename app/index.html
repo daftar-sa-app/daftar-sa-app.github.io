@@ -28,7 +28,11 @@
   var ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
   var android = /Android/i.test(ua);
   var stay = /[?&]stay\b/.test(location.search);
-  if (!stay) {
+  // Browsers inside TikTok, Instagram, Snapchat and Facebook block the jump to
+  // the store, which left a blank page. There we stay and show the buttons.
+  var inapp = /BytedanceWebview|musical_ly|TikTok|Bytedance|Instagram|FBAN|FBAV|Snapchat/i.test(ua);
+  if (inapp) document.documentElement.className += ' inapp';
+  if (!stay && !inapp) {
     if (android) location.replace(PLAY);
     else if (ios) location.replace(APP_STORE);
   }
@@ -76,6 +80,8 @@
   .feats span{color:var(--lav);font-size:15px}
   footer{grid-column:1/-1;text-align:center;font-size:14px;color:var(--lav)}
   footer a{color:var(--lav);margin:0 10px}
+  .tip{display:none}
+  .inapp .tip{display:block;max-width:520px;margin:0 auto 18px;padding:12px 16px;border-radius:14px;background:rgba(255,255,255,.12);border:1px solid rgba(232,184,58,.6);color:#fff;font-size:15px;line-height:1.6;text-align:center}
 </style>
 </head>
 <body>
@@ -90,7 +96,8 @@
       <li>المحلات</li>
       <li>الديون والأقساط</li>
     </ul>
-    <div class="stores">
+    <p class="tip">إذا ما فتح المتجر: اضغط ⋯ فوق، واختر «فتح في المتصفح»</p>
+      <div class="stores">
       <a href="https://apps.apple.com/app/id6831971869" aria-label="حمّل دفتر من App Store"><img src="../assets/badge-appstore.png" alt="تنزيل من App Store" height="56"></a>
       <a href="https://play.google.com/store/apps/details?id=com.daftarseller.daftar" aria-label="حمّل دفتر من Google Play"><img src="../assets/badge-play.png" alt="احصل عليه من Google Play" height="56"></a>
     </div>
