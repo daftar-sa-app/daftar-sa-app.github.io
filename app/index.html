@@ -30,11 +30,14 @@
   var stay = /[?&]stay\b/.test(location.search);
   // Browsers inside TikTok, Instagram, Snapchat and Facebook block the jump to
   // the store, which left a blank page. There we stay and show the buttons.
-  var inapp = /BytedanceWebview|musical_ly|TikTok|Bytedance|Instagram|FBAN|FBAV|Snapchat/i.test(ua);
-  if (inapp) document.documentElement.className += ' inapp';
-  if (!stay && !inapp) {
-    if (android) location.replace(PLAY);
-    else if (ios) location.replace(APP_STORE);
+  var inapp = /BytedanceWebview|musical_ly|trill|TikTok|Bytedance|ByteLocale|Instagram|FBAN|FBAV|Snapchat|Line\//i.test(ua);
+  if (inapp || ios || android) document.documentElement.className += ' inapp';
+  // The page is drawn first and the store opens a moment later, so if an
+  // in-app browser blocks the jump, the visitor still sees the buttons.
+  if (!stay && !inapp && (android || ios)) {
+    window.addEventListener('load', function () {
+      setTimeout(function () { location.href = android ? PLAY : APP_STORE; }, 400);
+    });
   }
 </script>
 <style>
