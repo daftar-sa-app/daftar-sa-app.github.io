@@ -34,7 +34,11 @@
   if (inapp || ios || android) document.documentElement.className += ' inapp';
   // The page is drawn first and the store opens a moment later, so if an
   // in-app browser blocks the jump, the visitor still sees the buttons.
-  if (!stay && !inapp && (android || ios)) {
+  // iPhone browsers inside apps (TikTok and others) refuse to open the App
+  // Store. There the App Store button shows how to open Safari instead.
+  var iosInApp = ios && (inapp || !/Safari\//.test(ua));
+  if (iosInApp) document.documentElement.className += ' iosinapp';
+  if (!stay && !inapp && !iosInApp && (android || ios)) {
     window.addEventListener('load', function () {
       setTimeout(function () { location.href = android ? PLAY : APP_STORE; }, 400);
     });
@@ -84,6 +88,14 @@
   footer{grid-column:1/-1;text-align:center;font-size:14px;color:var(--lav)}
   footer a{color:var(--lav);margin:0 10px}
   .tip{display:none}
+  .guide{display:none;position:fixed;inset:0;z-index:50;background:rgba(10,3,20,.88);color:#fff;text-align:center;padding:90px 24px 24px}
+  .guide.on{display:block}
+  .guide .arrow{position:absolute;top:8px;left:18px;font-size:56px;line-height:1;color:var(--gold);animation:bob 1s ease-in-out infinite}
+  @keyframes bob{50%{transform:translateY(-10px)}}
+  .guide h2{font-size:24px;margin:0 0 14px}
+  .guide ol{list-style:none;padding:0;margin:0 auto 22px;max-width:360px;font-size:18px;line-height:1.9}
+  .guide ol li b{color:var(--gold)}
+  .guide button{font:inherit;font-size:16px;background:var(--gold);color:#1E0636;border:0;border-radius:999px;padding:10px 26px;font-weight:700}
   .inapp .tip{display:block;max-width:520px;margin:0 auto 18px;padding:12px 16px;border-radius:14px;background:rgba(255,255,255,.12);border:1px solid rgba(232,184,58,.6);color:#fff;font-size:15px;line-height:1.6;text-align:center}
 </style>
 </head>
@@ -101,7 +113,7 @@
     </ul>
     <p class="tip">إذا ما فتح المتجر: اضغط ⋯ فوق، واختر «فتح في المتصفح»</p>
       <div class="stores">
-      <a href="https://apps.apple.com/app/id6831971869" aria-label="حمّل دفتر من App Store"><img src="../assets/badge-appstore.png" alt="تنزيل من App Store" height="56"></a>
+      <a id="as" href="https://apps.apple.com/app/id6831971869" aria-label="حمّل دفتر من App Store"><img src="../assets/badge-appstore.png" alt="تنزيل من App Store" height="56"></a>
       <a href="https://play.google.com/store/apps/details?id=com.daftarseller.daftar" aria-label="حمّل دفتر من Google Play"><img src="../assets/badge-play.png" alt="احصل عليه من Google Play" height="56"></a>
     </div>
     <p class="free">مجاني، و<b>أول 30 طلب علينا</b>. بياناتك محفوظة على جوالك.</p>
@@ -126,5 +138,25 @@
     <a href="../privacy.html">سياسة الخصوصية</a>
   </footer>
 </main>
+<div class="guide" id="guide" role="dialog" aria-label="طريقة فتح App Store">
+  <div class="arrow" aria-hidden="true">↖</div>
+  <h2>تيك توك ما يسمح يفتح App Store</h2>
+  <ol>
+    <li>1. اضغط <b>⋯</b> فوق</li>
+    <li>2. اختر <b>«فتح في المتصفح»</b></li>
+    <li>3. اضغط زر <b>App Store</b> مرة ثانية</li>
+  </ol>
+  <button type="button" id="guideClose">تمام</button>
+</div>
+<script>
+  document.getElementById('as').addEventListener('click', function (e) {
+    if (document.documentElement.className.indexOf('iosinapp') < 0) return;
+    e.preventDefault();
+    document.getElementById('guide').className = 'guide on';
+  });
+  document.getElementById('guideClose').addEventListener('click', function () {
+    document.getElementById('guide').className = 'guide';
+  });
+</script>
 </body>
 </html>
