@@ -139,7 +139,7 @@
   </footer>
 </main>
 <div class="guide" id="guide" role="dialog" aria-label="طريقة فتح App Store">
-  <div class="arrow" aria-hidden="true">↖</div>
+  <svg class="arrow" aria-hidden="true" width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#E8B83A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 19L6 6M6 15V6h9"/></svg>
   <h2>تيك توك ما يسمح يفتح App Store</h2>
   <ol>
     <li>1. اضغط <b>⋯</b> فوق</li>
@@ -152,7 +152,16 @@
   document.getElementById('as').addEventListener('click', function (e) {
     if (document.documentElement.className.indexOf('iosinapp') < 0) return;
     e.preventDefault();
-    document.getElementById('guide').className = 'guide on';
+    // First try to hand the store link to Safari (iOS 17+). If TikTok blocks
+    // it, the page is still showing after a moment, so show the steps.
+    var left = false;
+    var onHide = function () { if (document.hidden) left = true; };
+    document.addEventListener('visibilitychange', onHide);
+    location.href = 'x-safari-https://apps.apple.com/app/id6831971869';
+    setTimeout(function () {
+      document.removeEventListener('visibilitychange', onHide);
+      if (!left) document.getElementById('guide').className = 'guide on';
+    }, 1500);
   });
   document.getElementById('guideClose').addEventListener('click', function () {
     document.getElementById('guide').className = 'guide';
