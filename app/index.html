@@ -38,6 +38,10 @@
   // Store. There the App Store button shows how to open Safari instead.
   var iosInApp = ios && (inapp || !/Safari\//.test(ua));
   if (iosInApp) document.documentElement.className += ' iosinapp';
+  // The in-app browser bar follows the phone's language: ⋯ is top left on an
+  // Arabic phone and top right on others, so the guide arrow follows it too.
+  var lang = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+  if (!/^ar/i.test(lang)) document.documentElement.className += ' ltrbar';
   if (!stay && !inapp && !iosInApp && (android || ios)) {
     window.addEventListener('load', function () {
       setTimeout(function () { location.href = android ? PLAY : APP_STORE; }, 400);
@@ -91,10 +95,15 @@
   .guide{display:none;position:fixed;inset:0;z-index:50;background:rgba(10,3,20,.88);color:#fff;text-align:center;padding:90px 24px 24px}
   .guide.on{display:block}
   .guide .arrow{position:absolute;top:8px;left:18px;font-size:56px;line-height:1;color:var(--gold);animation:bob 1s ease-in-out infinite}
+  .ltrbar .guide .arrow{left:auto;right:18px}
+  .guide .arrow .ar-r,.ltrbar .guide .arrow .ar-l{display:none}
+  .ltrbar .guide .arrow .ar-r{display:inline}
   @keyframes bob{50%{transform:translateY(-10px)}}
   .guide h2{font-size:24px;margin:0 0 14px}
   .guide ol{list-style:none;padding:0;margin:0 auto 22px;max-width:360px;font-size:18px;line-height:1.9}
   .guide ol li b{color:var(--gold)}
+  .guide .alt{max-width:360px;margin:-8px auto 22px;font-size:16px;color:var(--lav)}
+  .guide .alt b{color:var(--gold);white-space:nowrap}
   .guide button{font:inherit;font-size:16px;background:var(--gold);color:#1E0636;border:0;border-radius:999px;padding:10px 26px;font-weight:700}
   .inapp .tip{display:block;max-width:520px;margin:0 auto 18px;padding:12px 16px;border-radius:14px;background:rgba(255,255,255,.12);border:1px solid rgba(232,184,58,.6);color:#fff;font-size:15px;line-height:1.6;text-align:center}
 </style>
@@ -139,13 +148,14 @@
   </footer>
 </main>
 <div class="guide" id="guide" role="dialog" aria-label="طريقة فتح App Store">
-  <svg class="arrow" aria-hidden="true" width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#E8B83A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 19L6 6M6 15V6h9"/></svg>
-  <h2>تيك توك ما يسمح يفتح App Store</h2>
+  <svg class="arrow" aria-hidden="true" width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#E8B83A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path class="ar-l" d="M19 19L6 6M6 15V6h9"/><path class="ar-r" d="M5 19L18 6M18 15V6H9"/></svg>
+  <h2>التطبيق اللي أنت فيه ما يسمح يفتح App Store</h2>
   <ol>
     <li>1. اضغط <b>⋯</b> فوق</li>
     <li>2. اختر <b>«فتح في المتصفح»</b></li>
     <li>3. اضغط زر <b>App Store</b> مرة ثانية</li>
   </ol>
+  <p class="alt">أو افتح App Store وابحث <b>«دفتر للأسر المنتجة»</b></p>
   <button type="button" id="guideClose">تمام</button>
 </div>
 <script>
